@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Feliz Año Nuevo 2027, niña!</title>
+  <style>
+    /* ========================================================
+       ESTILOS GENERALES Y ESTÉTICA GALAXIA / UNIVERSO PROFUNDO
+       ======================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #03050c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #f6f2e9;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Nebulosa cósmica de fondo (índigo, violeta, cian, dorado champán) */
+    .bg-nebula {
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 28% at 50% 48%, rgba(109, 64, 206, 0.28), transparent 72%),
+        radial-gradient(ellipse 46% 24% at 24% 34%, rgba(56, 189, 248, 0.18), transparent 68%),
+        radial-gradient(ellipse 52% 26% at 76% 60%, rgba(192, 68, 224, 0.15), transparent 70%),
+        radial-gradient(ellipse 42% 30% at 58% 42%, rgba(245, 208, 120, 0.14), transparent 68%),
+        radial-gradient(circle at 18% 82%, rgba(30, 58, 138, 0.36), transparent 55%),
+        radial-gradient(circle at 84% 18%, rgba(76, 29, 149, 0.34), transparent 58%),
+        linear-gradient(135deg, #03050c 0%, #090c24 38%, #120d2e 65%, #03050c 100%);
+      filter: blur(22px);
+      transition: background 1.4s ease, opacity 1.4s ease;
+    }
+
+    /* Banda diagonal de la Vía Láctea */
+    .milky-way {
+      position: fixed;
+      inset: -35%;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(-28deg);
+      background:
+        radial-gradient(ellipse 75% 16% at 50% 50%, rgba(235, 224, 255, 0.16), rgba(139, 92, 246, 0.12) 35%, rgba(56, 189, 248, 0.08) 58%, transparent 78%),
+        radial-gradient(ellipse 48% 10% at 44% 52%, rgba(255, 238, 195, 0.15), transparent 65%),
+        radial-gradient(ellipse 35% 12% at 62% 46%, rgba(232, 121, 249, 0.11), transparent 70%);
+      filter: blur(26px);
+      animation: galaxyDrift 36s ease-in-out infinite alternate;
+    }
+    @keyframes galaxyDrift {
+      0% { transform: rotate(-28deg) translate(-2%, -1%) scale(1); opacity: 0.86; }
+      100% { transform: rotate(-26deg) translate(2%, 1.5%) scale(1.04); opacity: 1; }
+    }
+
+    /* Cambio cálido dorado automático al llegar el 1 de enero de 2027 */
+    body.celebrate .bg-nebula {
+      background:
+        radial-gradient(ellipse 62% 34% at 50% 48%, rgba(245, 200, 90, 0.30), transparent 72%),
+        radial-gradient(ellipse 48% 28% at 26% 32%, rgba(167, 139, 250, 0.22), transparent 70%),
+        radial-gradient(ellipse 52% 30% at 76% 62%, rgba(255, 165, 65, 0.24), transparent 70%),
+        linear-gradient(135deg, #05040d 0%, #160f30 45%, #1d1226 75%, #040308 100%);
+    }
+
+    /* Canvas principal a pantalla completa */
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Contenido central (Hero) */
+    .hero {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 100px;
+      text-align: center;
+    }
+    .tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(245, 215, 140, 0.92);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.85rem, 6vw, 3.5rem);
+      font-weight: normal;
+      letter-spacing: 0.03em;
+      color: #fff6e0;
+      text-shadow: 0 0 28px rgba(245, 202, 105, 0.45), 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+    .hero p.sub {
+      margin-top: 8px;
+      max-width: 460px;
+      font-size: clamp(0.84rem, 2.5vw, 1rem);
+      color: rgba(246, 242, 233, 0.82);
+      line-height: 1.5;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Cuenta regresiva */
+    .countdown {
+      margin-top: 26px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    body.celebrate .countdown {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+      display: none;
+    }
+    .time-box {
+      min-width: 68px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(12, 18, 30, 0.66);
+      border: 1px solid rgba(245, 212, 130, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+    }
+    .time-box .num {
+      font-size: clamp(1.45rem, 4.5vw, 2.15rem);
+      font-weight: 700;
+      color: #fff6e0;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-box .lbl {
+      margin-top: 4px;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 215, 140, 0.8);
+    }
+
+    /* Banner modo celebración (1 de enero 2027) */
+    .ny-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245, 200, 88, 0.3), rgba(255, 245, 215, 0.16));
+      border: 1px solid rgba(255, 224, 145, 0.72);
+      color: #fff6e0;
+      font-size: 0.96rem;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 32px rgba(245, 200, 88, 0.4);
+    }
+    body.celebrate .ny-banner {
+      display: inline-block;
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(245, 200, 88, 0.32); }
+      50% { box-shadow: 0 0 42px rgba(245, 200, 88, 0.72); }
+    }
+
+    /* Barra inferior con exactamente 4 botones */
+    .controls {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom, 22px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: calc(100% - 24px);
+      max-width: 680px;
+      z-index: 12;
+    }
+    .btn {
+      appearance: none;
+      cursor: pointer;
+      border: 1px solid rgba(245, 212, 130, 0.36);
+      background: rgba(10, 15, 26, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff6e0;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(245, 212, 130, 0.22);
+      border-color: rgba(245, 212, 130, 0.75);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.gold {
+      background: rgba(245, 200, 88, 0.25);
+      border-color: rgba(245, 200, 88, 0.68);
+    }
+    .btn.spoiler {
+      background: linear-gradient(135deg, rgba(255, 110, 64, 0.28), rgba(245, 200, 88, 0.26));
+      border-color: rgba(255, 195, 110, 0.8);
+      color: #fff8e8;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 12, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 94vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      background: linear-gradient(160deg, rgba(16, 22, 34, 0.97), rgba(9, 13, 22, 0.97));
+      border: 1px solid rgba(245, 212, 130, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+      text-align: center;
+      color: #f6f2e9;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s ease;
+    }
+    .modal-backdrop.open .card {
+      transform: translateY(0) scale(1);
+    }
+    .card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: normal;
+      color: #fff6e0;
+      margin-bottom: 12px;
+    }
+    .card p {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: rgba(246, 242, 233, 0.86);
+      margin-bottom: 10px;
+    }
+    .card .sign {
+      margin-top: 14px;
+      font-style: italic;
+      color: rgba(245, 215, 140, 0.92);
+      font-size: 0.9rem;
+    }
+    .close-btn {
+      margin-top: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(245, 212, 130, 0.55);
+      background: rgba(245, 212, 130, 0.16);
+      color: #fff6e0;
+      font-size: 0.85rem;
+      transition: background 0.2s ease;
+    }
+    .close-btn:hover { background: rgba(245, 212, 130, 0.28); }
+
+    /* Modal Spoiler: Veracruz Kart */
+    .kart-card {
+      max-width: 440px;
+      padding: 18px 16px 16px;
+    }
+    .kart-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: rgba(255, 152, 0, 0.18);
+      border: 1px solid rgba(255, 183, 77, 0.5);
+      color: #ffd580;
+    }
+    .kart-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff6e0;
+      margin-bottom: 3px;
+    }
+    .kart-sub {
+      font-size: 0.78rem;
+      color: rgba(246, 242, 233, 0.72);
+      margin-bottom: 10px;
+    }
+    .game-wrap {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 212, 130, 0.34);
+      background: #3c434f;
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    canvas#kartCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .kart-hud {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff6e0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+    .kart-hud-pill {
+      background: rgba(8, 13, 24, 0.62);
+      border: 1px solid rgba(245, 212, 130, 0.28);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .kart-alert {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(200, 42, 42, 0.94);
+      color: #fff;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+    .kart-alert.show { opacity: 1; }
+    .kart-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .kart-controls button {
+      flex: 1;
+      max-width: 145px;
+      padding: 10px 0;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid rgba(245, 212, 130, 0.42);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff6e0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .kart-controls button:active {
+      background: rgba(245, 212, 130, 0.26);
+      transform: scale(0.96);
+    }
+    .kart-features {
+      text-align: left;
+      font-size: 0.77rem;
+      line-height: 1.48;
+      color: rgba(246, 242, 233, 0.84);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .kart-features b { color: #ffd982; }
+  </style>
+</head>
+<body>
+  <!-- Capas de galaxia y Vía Láctea -->
+  <div class="bg-nebula"></div>
+  <div class="milky-way"></div>
+
+  <!-- Canvas principal: estrellas, constelaciones, fugaces, fuegos artificiales y confeti -->
+  <canvas id="fx"></canvas>
+
+  <!-- Contenido principal, quizas nunca veas el codigo fuente, pero a lo largo del codigo hay un mensaje oculto -->
+  <main class="hero">
+    <div class="tag">Edición Especial · 2027</div>
+    <h1>¡Feliz Año Nuevo, Regi ES!</h1>
+    <p class="sub">Que el 2027 traiga nuevos caminos, calma y grandes logros. Este año quedaron cosas pendientes...
+      Toca el cielo para lanzar fuegos artificiales.</p>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box"><div class="num" id="d">00</div><div class="lbl">Días</div></div>
+      <div class="time-box"><div class="num" id="h">00</div><div class="lbl">Horas</div></div>
+      <div class="time-box"><div class="num" id="m">00</div><div class="lbl">Min</div></div>
+      <div class="time-box"><div class="num" id="s">00</div><div class="lbl">Seg</div></div>
+    </div>
+
+    <div class="ny-banner">✨ ¡Bienvenido 2027! Que sea un año increíble para ti y tu familia ✨</div>
+  </main>
+
+  <!-- Barra inferior con exactamente 4 botones -->
+  <nav class="controls">
+    <button class="btn gold" id="letterBtn" type="button">Abrir mensaje</button>
+    <button class="btn" id="burstBtn" type="button">Lluvia de cohetitos</button>
+    <button class="btn spoiler" id="spoilerBtn" type="button">Spoiler XD</button>
+    <button class="btn" id="soundBtn" type="button">Sonido: Off</button>
+  </nav>
+
+  <!-- Modal Mensaje de Año Nuevo -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="card">
+      <h2 id="letterTitle">Feliz Año Nuevo 2027, Regi</h2>
+      <p>
+        Quise dejarte un detalle diferente para cerrar el año con buena vibra.
+        Te deseo mucha salud, tranquilidad y prosperidad, que cada meta que te propongas en 2027
+        se te vaya dando paso a paso.
+      </p>
+      <p>
+        Que nunca te falten buenos momentos, risas y carreteras despejadas
+        (sin tantos baches), la paz sea contigo niña!
+      </p>
+      <div class="sign">Un fuerte abrazo y excelente 2027.</div>
+      <button class="close-btn" id="closeLetterBtn" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Modo del boton de spoile, direcciona al juego Codigo PRJ-140425 con Ram 1500 -->
+  <div class="modal-backdrop" id="spoilerModal" role="dialog" aria-modal="true" aria-labelledby="spoilerTitle">
+    <div class="card kart-card">
+      <span class="kart-badge">Próximamente · Prototipo 2027</span>
+      <div class="kart-title" id="spoilerTitle">Código PRJ-140425: Edición Baches</div>
+      <div class="kart-sub">«Basado en hechos reales solamente»</div>
+
+      <div class="game-wrap" id="gameWrap">
+        <canvas id="kartCanvas" width="380" height="245"></canvas>
+        <div class="kart-hud">
+          <span class="kart-hud-pill" id="kartScore">KM: 0.0</span>
+          <span class="kart-hud-pill">Ram 1500 · 4x4</span>
+          <span class="kart-hud-pill">Bots / Online</span>
+        </div>
+        <div class="kart-alert" id="kartAlert">¡Llanta ponchada por bache!</div>
+      </div>
+
+      <div class="kart-controls">
+        <button id="leftBtn" type="button">◀ Izq</button>
+        <button id="rightBtn" type="button">Der ▶</button>
+      </div>
+
+      <div class="kart-features">
+        <b>Características confirmadas:</b><br>
+        • Baches que te pinchan la llanta y animales cruzando por la carretera.<br>
+        • Ataques reales: <i>«Se te calentó el carro»</i>, <i>«Sin aceite»</i> y <i>«Sin anticongelante»</i>.<br>
+        • Multijugador en línea y bots por carreteras del estado.<br>
+        • Diferentes skins de vehiculos (Tu ramcita es auto legendario).
+      </div>
+
+      <button class="close-btn" id="closeSpoilerBtn" type="button">Cerrar spoiler</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Helper compatible con todos los navegadores/WebViews para rectángulos redondeados
+      function drawRoundedRect(context, x, y, w, h, r) {
+        var radius = Math.min(r, w / 2, h / 2);
+        context.beginPath();
+        context.moveTo(x + radius, y);
+        context.lineTo(x + w - radius, y);
+        context.quadraticCurveTo(x + w, y, x + w, y + radius);
+        context.lineTo(x + w, y + h - radius);
+        context.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        context.lineTo(x + radius, y + h);
+        context.quadraticCurveTo(x, y + h, x, y + h - radius);
+        context.lineTo(x, y + radius);
+        context.quadraticCurveTo(x, y, x + radius, y);
+        context.closePath();
+      }
+
+      // ========================================================
+      // 1. GALAXIA, ESTRELLAS FUGACES, CONSTELACIONES Y FUEGOS
+      // ========================================================
+      var canvas = document.getElementById("fx");
+      var ctx = canvas.getContext("2d");
+
+      var W = window.innerWidth;
+      var H = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      var starColors = ["#ffffff", "#dbeafe", "#fef3c7", "#e9d5ff", "#cffafe"];
+
+      // Polvo estelar lejano con centelleo
+      var bgStars = [];
+      for (var b = 0; b < 140; b++) {
+        bgStars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.4 + Math.random() * 1.15,
+          baseA: 0.25 + Math.random() * 0.55,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.035,
+          vx: (Math.random() - 0.5) * 0.04,
+          vy: (Math.random() - 0.5) * 0.04,
+          color: starColors[Math.floor(Math.random() * starColors.length)]
+        });
+      }
+
+      // Estrellas flotantes para líneas de constelación
+      var stars = [];
+      for (var stIdx = 0; stIdx < 58; stIdx++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.9 + Math.random() * 1.7,
+          a: 0.38 + Math.random() * 0.52,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12,
+          color: starColors[Math.floor(Math.random() * starColors.length)]
+        });
+      }
+
+      // Estrellas fugaces
+      var shootingStars = [];
+      function spawnShootingStar() {
+        var startX = Math.random() * W * 0.85;
+        var startY = Math.random() * H * 0.42;
+        var len = 70 + Math.random() * 90;
+        var speed = 10 + Math.random() * 6;
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: speed,
+          vy: speed * (0.42 + Math.random() * 0.18),
+          len: len,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.012
+        });
+      }
+
+      // Confeti dorado para el modo celebración automático (1 de enero 2027)
+      var confetti = [];
+      var confettiColors = ["#ffd97d", "#f6e58d", "#ffeaa7", "#d4af37", "#ffffff"];
+      for (var cIdx = 0; cIdx < 55; cIdx++) {
+        confetti.push({
+          x: Math.random() * W,
+          y: Math.random() * H - H,
+          w: 4 + Math.random() * 5,
+          h: 2 + Math.random() * 4,
+          vy: 1.2 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 1.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.08,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)]
+        });
+      }
+
+      var rockets = [];
+      var sparks = [];
+      var palette = ["#ffd97d", "#f59e0b", "#60a5fa", "#34d399", "#ffffff", "#f6e58d"];
+
+      // Audio sintetizado con Web Audio API
+      var audioCtx = null;
+      var soundOn = false;
+
+      function playPop() {
+        if (!soundOn || !audioCtx) return;
+        try {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          var now = audioCtx.currentTime;
+          osc.frequency.setValueAtTime(190 + Math.random() * 140, now);
+          osc.frequency.exponentialRampToValueAtTime(45, now + 0.16);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } catch (err) {
+          // Ignorar restricciones de audio
+        }
+      }
+
+      function playChime() {
+        if (!soundOn || !audioCtx) return;
+        try {
+          var notes = [523.25, 659.25, 783.99, 1046.5];
+          var freq = notes[Math.floor(Math.random() * notes.length)];
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "sine";
+          var now = audioCtx.currentTime;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.03, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.9);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.95);
+        } catch (err) {
+          // Ignorar restricciones de audio
+        }
+      }
+
+      function launchFirework(tx, ty) {
+        var startX = tx !== undefined ? tx : W * (0.15 + Math.random() * 0.7);
+        var targetY = ty !== undefined ? ty : H * (0.14 + Math.random() * 0.36);
+        rockets.push({
+          x: startX,
+          y: H + 10,
+          ty: targetY,
+          vy: -(9 + Math.random() * 4.5),
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+
+      function explode(x, y, color) {
+        playPop();
+        if (Math.random() < 0.35) playChime();
+        var count = 42 + Math.floor(Math.random() * 26);
+        for (var i = 0; i < count; i++) {
+          var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+          var spd = 1.6 + Math.random() * 4.8;
+          sparks.push({
+            x: x,
+            y: y,
+            px: x,
+            py: y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            decay: 0.013 + Math.random() * 0.014,
+            r: 1.4 + Math.random() * 1.8,
+            color: color
+          });
+        }
+      }
+
+      function burst() {
+        for (var i = 0; i < 8; i++) {
+          (function (idx) {
+            setTimeout(function () {
+              launchFirework(W * (0.14 + Math.random() * 0.72), H * (0.14 + Math.random() * 0.32));
+            }, idx * 165);
+          })(i);
+        }
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        launchFirework(e.clientX, e.clientY);
+      });
+
+      var celebrateMode = false;
+      var tick = 0;
+
+      function animate() {
+        tick++;
+        ctx.clearRect(0, 0, W, H);
+
+        // Polvo estelar lejano
+        for (var i = 0; i < bgStars.length; i++) {
+          var bs = bgStars[i];
+          bs.phase += bs.speed;
+          bs.x += bs.vx;
+          bs.y += bs.vy;
+          if (bs.x < 0) bs.x = W;
+          if (bs.x > W) bs.x = 0;
+          if (bs.y < 0) bs.y = H;
+          if (bs.y > H) bs.y = 0;
+          ctx.globalAlpha = bs.baseA * (0.45 + 0.55 * Math.sin(bs.phase));
+          ctx.fillStyle = bs.color;
+          ctx.beginPath();
+          ctx.arc(bs.x, bs.y, bs.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Estrellas de primer plano
+        for (var j = 0; j < stars.length; j++) {
+          var s = stars[j];
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 0) s.x = W;
+          if (s.x > W) s.x = 0;
+          if (s.y < 0) s.y = H;
+          if (s.y > H) s.y = 0;
+          ctx.globalAlpha = s.a;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Constelaciones sutiles
+        ctx.strokeStyle = "rgba(196, 181, 253, 0.14)";
+        ctx.lineWidth = 0.85;
+        for (var a = 0; a < stars.length; a++) {
+          for (var c = a + 1; c < stars.length; c++) {
+            var dist = Math.hypot(stars[a].x - stars[c].x, stars[a].y - stars[c].y);
+            if (dist < 105) {
+              ctx.beginPath();
+              ctx.moveTo(stars[a].x, stars[a].y);
+              ctx.lineTo(stars[c].x, stars[c].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Estrellas fugaces
+        if (Math.random() < 0.009) spawnShootingStar();
+        for (var si = shootingStars.length - 1; si >= 0; si--) {
+          var st = shootingStars[si];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= st.decay;
+          if (st.life <= 0) {
+            shootingStars.splice(si, 1);
+            continue;
+          }
+          var tailX = st.x - st.len;
+          var tailY = st.y - st.len * (st.vy / st.vx);
+          var grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          grad.addColorStop(0, "rgba(255, 250, 235, " + st.life + ")");
+          grad.addColorStop(1, "rgba(167, 139, 250, 0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+        }
+
+        // Confeti dorado en modo celebración
+        if (celebrateMode) {
+          for (var ci = 0; ci < confetti.length; ci++) {
+            var cf = confetti[ci];
+            cf.y += cf.vy;
+            cf.x += cf.vx + Math.sin(tick * 0.03 + cf.rot) * 0.4;
+            cf.rot += cf.vRot;
+            if (cf.y > H + 12) {
+              cf.y = -12;
+              cf.x = Math.random() * W;
+            }
+            ctx.save();
+            ctx.translate(cf.x, cf.y);
+            ctx.rotate(cf.rot);
+            ctx.fillStyle = cf.color;
+            ctx.globalAlpha = 0.85;
+            ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+            ctx.restore();
+          }
+        }
+
+        // Lanzamiento periódico de fuegos artificiales
+        if (tick % (celebrateMode ? 28 : 72) === 0) launchFirework();
+
+        // Cohetes subiendo
+        for (var ri = rockets.length - 1; ri >= 0; ri--) {
+          var r = rockets[ri];
+          r.y += r.vy;
+          ctx.fillStyle = r.color;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+          if (r.y <= r.ty) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(ri, 1);
+          }
+        }
+
+        // Chispas con estela luminosa y gravedad
+        for (var pi = sparks.length - 1; pi >= 0; pi--) {
+          var p = sparks[pi];
+          p.px = p.x;
+          p.py = p.y;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            sparks.splice(pi, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.life;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.r * 0.9;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+
+      // ========================================================
+      // 2. CUENTA REGRESIVA EN TIEMPO REAL HACIA 2027
+      // ========================================================
+      var targetTime = new Date("2027-01-01T00:00:00").getTime();
+      var dEl = document.getElementById("d");
+      var hEl = document.getElementById("h");
+      var mEl = document.getElementById("m");
+      var sEl = document.getElementById("s");
+
+      function setCelebrate(on) {
+        celebrateMode = on;
+        document.body.classList.toggle("celebrate", on);
+        if (on) burst();
+      }
+
+      function updateCountdown() {
+        if (celebrateMode) return;
+        var now = Date.now();
+        var diff = targetTime - now;
+        if (diff <= 0) {
+          setCelebrate(true);
+          return;
+        }
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        dEl.textContent = String(d).padStart(2, "0");
+        hEl.textContent = String(h).padStart(2, "0");
+        mEl.textContent = String(m).padStart(2, "0");
+        sEl.textContent = String(s).padStart(2, "0");
+      }
+
+      // ========================================================
+      // 3. CONTROLES PRINCIPALES (GRAN FINAL, SONIDO, CARTA)
+      // ========================================================
+      document.getElementById("burstBtn").addEventListener("click", burst);
+
+      var soundBtn = document.getElementById("soundBtn");
+      soundBtn.addEventListener("click", function () {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "Sonido: On" : "Sonido: Off";
+        if (soundOn) {
+          try {
+            if (!audioCtx) {
+              var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            playChime();
+            burst();
+          } catch (err) {
+            soundOn = false;
+            soundBtn.textContent = "Sonido: Off";
+          }
+        }
+      });
+
+      var letterModal = document.getElementById("letterModal");
+      document.getElementById("letterBtn").addEventListener("click", function () {
+        letterModal.classList.add("open");
+      });
+      document.getElementById("closeLetterBtn").addEventListener("click", function () {
+        letterModal.classList.remove("open");
+      });
+      letterModal.addEventListener("click", function (e) {
+        if (e.target === letterModal) letterModal.classList.remove("open");
+      });
+
+      // ========================================================
+      // 4. MODAL SPOILER: Codigo PRJ-140425 CON RAM 1500 (4 PUERTAS)
+      // ========================================================
+      var spoilerModal = document.getElementById("spoilerModal");
+      var gameWrap = document.getElementById("gameWrap");
+      var kc = document.getElementById("kartCanvas");
+      var kctx = kc.getContext("2d");
+      var alertEl = document.getElementById("kartAlert");
+      var scoreEl = document.getElementById("kartScore");
+
+      var kartOpen = false;
+      var lane = 1;
+      var laneX = [98, 190, 282];
+      var truckX = laneX[1];
+      var truckTilt = 0;
+      var shakeTimer = 0;
+      var roadOffset = 0;
+      var km = 0;
+      var obs = [];
+      var spawnTimer = 0;
+      var alertTimer = 0;
+      var kartRaf = null;
+
+      var msgs = [
+        "¡Llanta ponchada por bache!",
+        "¡Se te calentó el carro!",
+        "¡Se le acabó el aceite!",
+        "¡No trae anticongelante!",
+        "¡Cuidado, una vaca en la vía!"
+      ];
+
+      function showAlert(text) {
+        alertEl.textContent = text;
+        alertEl.classList.add("show");
+        alertTimer = 80;
+        shakeTimer = 14;
+      }
+
+      function moveLane(dir) {
+        lane = Math.max(0, Math.min(2, lane + dir));
+      }
+
+      document.getElementById("leftBtn").addEventListener("click", function () {
+        moveLane(-1);
+      });
+      document.getElementById("rightBtn").addEventListener("click", function () {
+        moveLane(1);
+      });
+
+      // Toque directo en mitad izquierda o derecha del canvas del juego
+      gameWrap.addEventListener("pointerdown", function (e) {
+        var rect = gameWrap.getBoundingClientRect();
+        var relX = e.clientX - rect.left;
+        if (relX < rect.width / 2) moveLane(-1);
+        else moveLane(1);
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (!kartOpen) return;
+        if (e.key === "ArrowLeft") moveLane(-1);
+        if (e.key === "ArrowRight") moveLane(1);
+      });
+
+      // Dibuja la Ram 1500 Crew Cab (4 puertas) azul medianoche tirando a negro
+      function drawRam1500(x, y, tilt) {
+        kctx.save();
+        kctx.translate(x, y);
+        kctx.rotate(tilt);
+
+        // Conos de luz LED delanteros iluminando el asfalto
+        var leftBeam = kctx.createLinearGradient(-11, -34, -22, -108);
+        leftBeam.addColorStop(0, "rgba(225, 242, 255, 0.36)");
+        leftBeam.addColorStop(1, "rgba(225, 242, 255, 0)");
+        kctx.fillStyle = leftBeam;
+        kctx.beginPath();
+        kctx.moveTo(-14, -34);
+        kctx.lineTo(-6, -34);
+        kctx.lineTo(-2, -108);
+        kctx.lineTo(-28, -108);
+        kctx.closePath();
+        kctx.fill();
+
+        var rightBeam = kctx.createLinearGradient(11, -34, 22, -108);
+        rightBeam.addColorStop(0, "rgba(225, 242, 255, 0.36)");
+        rightBeam.addColorStop(1, "rgba(225, 242, 255, 0)");
+        kctx.fillStyle = rightBeam;
+        kctx.beginPath();
+        kctx.moveTo(6, -34);
+        kctx.lineTo(14, -34);
+        kctx.lineTo(28, -108);
+        kctx.lineTo(2, -108);
+        kctx.closePath();
+        kctx.fill();
+
+        // Sombra suave debajo de la camioneta
+        kctx.fillStyle = "rgba(0, 0, 0, 0.36)";
+        drawRoundedRect(kctx, -20, -32, 40, 70, 8);
+        kctx.fill();
+
+        // 4 llantas robustas de pickup 4x4 sobresaliendo ligeramente
+        kctx.fillStyle = "#0b0d11";
+        drawRoundedRect(kctx, -21, -24, 5, 13, 2);
+        kctx.fill();
+        drawRoundedRect(kctx, 16, -24, 5, 13, 2);
+        kctx.fill();
+        drawRoundedRect(kctx, -21, 13, 5, 13, 2);
+        kctx.fill();
+        drawRoundedRect(kctx, 16, 13, 5, 13, 2);
+        kctx.fill();
+
+        // Carrocería principal Ram 1500 (36px x 68px) azul medianoche tirando a negro
+        var bodyGrad = kctx.createLinearGradient(-18, 0, 18, 0);
+        bodyGrad.addColorStop(0, "#070e1d");
+        bodyGrad.addColorStop(0.25, "#0d1b36");
+        bodyGrad.addColorStop(0.5, "#193361");
+        bodyGrad.addColorStop(0.75, "#0d1b36");
+        bodyGrad.addColorStop(1, "#070e1d");
+        kctx.fillStyle = bodyGrad;
+        drawRoundedRect(kctx, -18, -34, 36, 68, 7);
+        kctx.fill();
+
+        // Borde metálico sutil para máximo contraste sobre el asfalto
+        kctx.strokeStyle = "#2b4d8a";
+        kctx.lineWidth = 1;
+        kctx.stroke();
+
+        // Parrilla frontal oscura cromada tipo Ram
+        kctx.fillStyle = "#162033";
+        drawRoundedRect(kctx, -12, -34.5, 24, 3.5, 1.5);
+        kctx.fill();
+        kctx.fillStyle = "#6c84ad";
+        kctx.fillRect(-8, -33.6, 16, 1.2);
+
+        // Faros LED blancos brillantes
+        kctx.fillStyle = "#f0f9ff";
+        drawRoundedRect(kctx, -16, -33.5, 6, 2.8, 1);
+        kctx.fill();
+        drawRoundedRect(kctx, 10, -33.5, 6, 2.8, 1);
+        kctx.fill();
+
+        // Cofre esculpido con dos líneas de relieve (power-bulge)
+        kctx.strokeStyle = "#23437a";
+        kctx.lineWidth = 1.2;
+        kctx.beginPath();
+        kctx.moveTo(-7, -30);
+        kctx.lineTo(-9, -15);
+        kctx.moveTo(7, -30);
+        kctx.lineTo(9, -15);
+        kctx.stroke();
+
+        // Espejos laterales (izquierdo y derecho)
+        kctx.fillStyle = "#0b162d";
+        drawRoundedRect(kctx, -23, -12, 5, 4, 1.5);
+        kctx.fill();
+        drawRoundedRect(kctx, 18, -12, 5, 4, 1.5);
+        kctx.fill();
+        kctx.strokeStyle = "#2d518f";
+        kctx.lineWidth = 0.8;
+        kctx.strokeRect(-22.5, -11.5, 4, 3);
+        kctx.strokeRect(18.5, -11.5, 4, 3);
+
+        // Parabrisas delantero polarizado
+        var windGrad = kctx.createLinearGradient(0, -15, 0, -6);
+        windGrad.addColorStop(0, "#1c2d45");
+        windGrad.addColorStop(1, "#0a111c");
+        kctx.fillStyle = windGrad;
+        kctx.beginPath();
+        kctx.moveTo(-14, -14);
+        kctx.lineTo(14, -14);
+        kctx.lineTo(12, -6);
+        kctx.lineTo(-12, -6);
+        kctx.closePath();
+        kctx.fill();
+
+        // Techo de cabina extendida 4 puertas (Crew Cab) con reflejo azul acero
+        var roofGrad = kctx.createLinearGradient(-12, -6, 12, 11);
+        roofGrad.addColorStop(0, "#12264a");
+        roofGrad.addColorStop(0.5, "#23437a");
+        roofGrad.addColorStop(1, "#0d1b36");
+        kctx.fillStyle = roofGrad;
+        drawRoundedRect(kctx, -12.5, -6, 25, 17, 3);
+        kctx.fill();
+
+        // Ventanillas laterales y pilar central marcando claramente las 4 puertas
+        kctx.fillStyle = "#09101a";
+        kctx.fillRect(-15.5, -5, 2.6, 7);
+        kctx.fillRect(-15.5, 3.5, 2.6, 7);
+        kctx.fillRect(12.9, -5, 2.6, 7);
+        kctx.fillRect(12.9, 3.5, 2.6, 7);
+
+        // Medallón trasero polarizado de la cabina
+        kctx.fillStyle = "#0b121e";
+        kctx.fillRect(-12, 10.5, 24, 3);
+
+        // Batea trasera (Pickup Bed) con bedliner oscuro mate y costillas
+        kctx.fillStyle = "#0a0d12";
+        drawRoundedRect(kctx, -14, 15, 28, 16, 2);
+        kctx.fill();
+
+        // Costillas longitudinales del bedliner
+        kctx.strokeStyle = "#1a202b";
+        kctx.lineWidth = 1;
+        for (var rx = -10; rx <= 10; rx += 4) {
+          kctx.beginPath();
+          kctx.moveTo(rx, 16.5);
+          kctx.lineTo(rx, 29.5);
+          kctx.stroke();
+        }
+
+        // Rieles metálicos azul oscuro a los costados de la batea
+        kctx.fillStyle = "#193361";
+        kctx.fillRect(-17.5, 14, 3.2, 18.5);
+        kctx.fillRect(14.3, 14, 3.2, 18.5);
+
+        // Calaveras LED rojas traseras
+        kctx.fillStyle = "#ef4444";
+        drawRoundedRect(kctx, -17, 30.5, 4.5, 3, 1);
+        kctx.fill();
+        drawRoundedRect(kctx, 12.5, 30.5, 4.5, 3, 1);
+        kctx.fill();
+
+        // Brillo sutil de las calaveras
+        kctx.fillStyle = "rgba(239, 68, 68, 0.32)";
+        kctx.beginPath();
+        kctx.arc(-15, 33, 5, 0, Math.PI * 2);
+        kctx.arc(15, 33, 5, 0, Math.PI * 2);
+        kctx.fill();
+
+        kctx.restore();
+      }
+
+      // Dibuja un bache irregular realista sobre el asfalto
+      function drawPothole(ox, oy) {
+        kctx.save();
+        kctx.translate(ox, oy);
+        // Grieta/borde de asfalto roto
+        kctx.fillStyle = "#262b33";
+        kctx.beginPath();
+        kctx.moveTo(-21, -2);
+        kctx.lineTo(-14, -11);
+        kctx.lineTo(2, -13);
+        kctx.lineTo(18, -8);
+        kctx.lineTo(22, 3);
+        kctx.lineTo(11, 11);
+        kctx.lineTo(-9, 12);
+        kctx.lineTo(-20, 6);
+        kctx.closePath();
+        kctx.fill();
+
+        // Interior profundo del bache
+        kctx.fillStyle = "#12151a";
+        kctx.beginPath();
+        kctx.ellipse(0, 0, 15, 8, -0.1, 0, Math.PI * 2);
+        kctx.fill();
+
+        // Borde claro de asfalto desportillado
+        kctx.strokeStyle = "#5a6372";
+        kctx.lineWidth = 1.4;
+        kctx.stroke();
+        kctx.restore();
+      }
+
+      function kartLoop() {
+        if (!kartOpen) return;
+        kctx.clearRect(0, 0, kc.width, kc.height);
+
+        // Acotamientos verdes de carretera veracruzana
+        kctx.fillStyle = "#1e5130";
+        kctx.fillRect(0, 0, kc.width, kc.height);
+
+        // Carretera de asfalto gris medio (#3c434f) para gran contraste con la Ram azul-negra
+        kctx.fillStyle = "#3c434f";
+        kctx.fillRect(46, 0, kc.width - 92, kc.height);
+
+        // Líneas blancas continuas en las orillas
+        kctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        kctx.fillRect(52, 0, 3, kc.height);
+        kctx.fillRect(kc.width - 55, 0, 3, kc.height);
+
+        // Líneas amarillas discontinuas entre los 3 carriles
+        roadOffset = (roadOffset + 6.2) % 44;
+        kctx.fillStyle = "#f2c94c";
+        for (var y = -44 + roadOffset; y < kc.height; y += 44) {
+          kctx.fillRect(142, y, 4.5, 22);
+          kctx.fillRect(234, y, 4.5, 22);
+        }
+
+        // Generar obstáculos (bache o vaca)
+        spawnTimer++;
+        if (spawnTimer > 38) {
+          spawnTimer = 0;
+          var type = Math.random() > 0.34 ? "bache" : "vaca";
+          obs.push({
+            lane: Math.floor(Math.random() * 3),
+            y: -26,
+            type: type
+          });
+        }
+
+        // Interpolación suave de carril (lerp) + ligera inclinación al virar
+        var targetX = laneX[lane];
+        var dx = targetX - truckX;
+        truckX += dx * 0.22;
+        truckTilt = Math.max(-0.18, Math.min(0.18, dx * 0.0045));
+
+        var shakeX = 0;
+        if (shakeTimer > 0) {
+          shakeTimer--;
+          shakeX = (Math.random() - 0.5) * 7;
+        }
+
+        // Mover y dibujar obstáculos
+        for (var i = obs.length - 1; i >= 0; i--) {
+          var o = obs[i];
+          o.y += 4.7;
+          var ox = laneX[o.lane];
+
+          if (o.type === "bache") {
+            drawPothole(ox, o.y);
+          } else {
+            kctx.font = "26px sans-serif";
+            kctx.textAlign = "center";
+            kctx.fillText("🐄", ox, o.y + 8);
+          }
+
+          // Detección de colisión con la Ram 1500
+          if (Math.abs(ox - truckX) < 26 && Math.abs(o.y - 180) < 34) {
+            var msg = o.type === "vaca" ? msgs[4] : msgs[Math.floor(Math.random() * 4)];
+            showAlert(msg);
+            obs.splice(i, 1);
+            continue;
+          }
+          if (o.y > kc.height + 32) {
+            obs.splice(i, 1);
+          }
+        }
+
+        // Dibujar Ram 1500 azul medianoche tirando a negro
+        drawRam1500(truckX + shakeX, 180, truckTilt);
+
+        km += 0.12;
+        scoreEl.textContent = "KM: " + km.toFixed(1);
+
+        if (alertTimer > 0) {
+          alertTimer--;
+          if (alertTimer === 0) alertEl.classList.remove("show");
+        }
+
+        kartRaf = requestAnimationFrame(kartLoop);
+      }
+
+      document.getElementById("spoilerBtn").addEventListener("click", function () {
+        spoilerModal.classList.add("open");
+        if (!kartOpen) {
+          kartOpen = true;
+          obs = [];
+          km = 0;
+          lane = 1;
+          truckX = laneX[1];
+          truckTilt = 0;
+          shakeTimer = 0;
+          spawnTimer = 0;
+          alertTimer = 0;
+          alertEl.classList.remove("show");
+          kartLoop();
+        }
+      });
+
+      function closeSpoiler() {
+        spoilerModal.classList.remove("open");
+        kartOpen = false;
+        if (kartRaf !== null) {
+          cancelAnimationFrame(kartRaf);
+          kartRaf = null;
+        }
+      }
+
+      document.getElementById("closeSpoilerBtn").addEventListener("click", closeSpoiler);
+      spoilerModal.addEventListener("click", function (e) {
+        if (e.target === spoilerModal) closeSpoiler();
+      });
+
+      // ========================================================
+      // 5. INICIO INMEDIATO
+      // ========================================================
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      animate();
+    })();
+  </script>
+</body>
+</html>
